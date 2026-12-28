@@ -1,0 +1,7 @@
+{
+  "name": "vkob-examples",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

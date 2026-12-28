@@ -1,0 +1,417 @@
+{
+  "info": {
+    "name": "Vkob API",
+    "description": "Set the variable `key` to your key from https://portal.vkob.com. Documentation: https://vkob.com/docs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "url",
+      "value": "https://portal.vkob.com"
+    },
+    {
+      "key": "key",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Texts",
+      "item": [
+        {
+          "name": "Mask a text",
+          "request": {
+            "method": "POST",
+            "description": "Returns the text with its values replaced.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/redact",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "redact"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Hi, Nadia Ferreira here. Call me at 902-555-0147.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Keep the last digits of a card",
+          "request": {
+            "method": "POST",
+            "description": "One way of replacing for each type.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/redact",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "redact"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Paid with 4111 1111 1111 1111.\",\n  \"replace\": {\n    \"default\": \"label\",\n    \"payment_card\": {\n      \"as\": \"mask\",\n      \"keep_last\": 4\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Made-up values",
+          "request": {
+            "method": "POST",
+            "description": "Values of the same kind, made up.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/redact",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "redact"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Write to nadia.ferreira@example.com.\",\n  \"replace\": \"fake\",\n  \"locale\": \"en_CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List what was found",
+          "request": {
+            "method": "POST",
+            "description": "Positions, types and scores, without the values.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/detect",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "detect"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Write to nadia.ferreira@example.com.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Only some types",
+          "request": {
+            "method": "POST",
+            "description": "The list replaces the usual one.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/redact",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "redact"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"nadia.ferreira@example.com paid with 4111 1111 1111 1111.\",\n  \"labels\": [\n    \"payment_card\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tokens",
+          "request": {
+            "method": "POST",
+            "description": "Returns the masked text and the vault that links each token to its value.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/tokenize",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "tokenize"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Write to nadia.ferreira@example.com.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Put values back",
+          "request": {
+            "method": "POST",
+            "description": "Needs the vault of the tokenize call.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/restore",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "restore"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"I wrote to [EMAIL_1_C153CA].\",\n  \"vault\": {\n    \"tag\": \"C153CA\",\n    \"values\": {\n      \"EMAIL_1\": \"nadia.ferreira@example.com\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Encrypt",
+          "request": {
+            "method": "POST",
+            "description": "Only the holder of the key can read the values again.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/redact",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "redact"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Write to nadia.ferreira@example.com.\",\n  \"replace\": \"encrypt\",\n  \"key\": \"keep-this-key-on-your-side\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Decrypt",
+          "request": {
+            "method": "POST",
+            "description": "Send the text that Encrypt returned, with the same key.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/decrypt",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "decrypt"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Paste the encrypted text here\",\n  \"key\": \"keep-this-key-on-your-side\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "item": [
+        {
+          "name": "Mask a file",
+          "request": {
+            "method": "POST",
+            "description": "Choose a file in Body, such as samples/clients.csv. Change Content-Type for another kind: application/octet-stream for PDF, Office files and pictures.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/csv"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/file/redact",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "file",
+                "redact"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "What was found in a file",
+          "request": {
+            "method": "POST",
+            "description": "Choose a file in Body, such as samples/clients.csv. Change Content-Type for another kind: application/octet-stream for PDF, Office files and pictures.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/csv"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/file/detect",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "file",
+                "detect"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "The text of a file",
+          "request": {
+            "method": "POST",
+            "description": "Choose a file in Body, such as samples/clients.csv. Change Content-Type for another kind: application/octet-stream for PDF, Office files and pictures.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/csv"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/v1/file/text",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "file",
+                "text"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
