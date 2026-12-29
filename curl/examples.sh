@@ -5,13 +5,16 @@ set -euo pipefail
 URL="${VKOB_URL:-https://portal.vkob.com}"
 SAMPLES="$(cd "$(dirname "$0")/../samples" && pwd)"
 
+# From a pipe, so that the key does not show in the list of processes
+auth() { printf 'Authorization: Bearer %s\n' "$VKOB_KEY"; }
+
 text() { # route, JSON
-  curl -sS --fail-with-body "$URL/v1/$1" -H "Authorization: Bearer $VKOB_KEY" -H "Content-Type: application/json" -d "$2"
+  curl -sS --fail-with-body "$URL/v1/$1" -H @<(auth) -H "Content-Type: application/json" -d "$2"
   echo
 }
 file() { # route, content type, file, then more curl options
   local route=$1 type=$2 path=$3; shift 3
-  curl -sS --fail-with-body "$URL/v1/file/$route" -H "Authorization: Bearer $VKOB_KEY" -H "Content-Type: $type" --data-binary "@$path" "$@"
+  curl -sS --fail-with-body "$URL/v1/file/$route" -H @<(auth) -H "Content-Type: $type" --data-binary "@$path" "$@"
   echo
 }
 
